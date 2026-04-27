@@ -1,0 +1,225 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import '@fontsource/playfair-display';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Psicanálise para mulheres: resgatando sua autoestima e propósito com Angella." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Angella Psicanalista</title>
+		<ViewTransitions />
+		
+		<!-- JSON-LD for Professional -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "MedicalBusiness",
+				"name": "Angella Psicanalista",
+				"image": "https://angellapsicanalista.com.br/logo.png",
+				"@id": "https://angellapsicanalista.com.br",
+				"url": "https://angellapsicanalista.com.br",
+				"telephone": "+5511999999999",
+				"address": {
+					"@type": "PostalAddress",
+					"streetAddress": "Av. Paulista",
+					"addressLocality": "São Paulo",
+					"postalCode": "01311-000",
+					"addressCountry": "BR"
+				},
+				"openingHoursSpecification": {
+					"@type": "OpeningHoursSpecification",
+					"dayOfWeek": [
+						"Monday",
+						"Tuesday",
+						"Wednesday",
+						"Thursday",
+						"Friday"
+					],
+					"opens": "09:00",
+					"closes": "20:00"
+				},
+				"sameAs": [
+					"https://www.instagram.com/angella_psic",
+					"https://wa.me/5511999999999"
+				]
+			}
+		</script>
+	</head>
+	<body>
+		<div class="cursor-dot"></div>
+		<div class="cursor-outline"></div>
+		
+		<Header />
+		<main id="main-content">
+			<slot />
+		</main>
+		<Footer />
+
+		<script>
+			import Lenis from 'lenis';
+			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
+
+			// Custom Cursor Logic
+			const cursorDot = document.querySelector('.cursor-dot') as HTMLElement;
+			const cursorOutline = document.querySelector('.cursor-outline') as HTMLElement;
+
+			window.addEventListener('mousemove', (e) => {
+				const posX = e.clientX;
+				const posY = e.clientY;
+
+				cursorDot.style.transform = `translate(${posX}px, ${posY}px)`;
+				
+				gsap.to(cursorOutline, {
+					duration: 0.5,
+					x: posX - 20,
+					y: posY - 20,
+					ease: "power3.out"
+				});
+			});
+
+			// Cursor Hover Effects
+			const links = document.querySelectorAll('a, button');
+			links.forEach(link => {
+				link.addEventListener('mouseenter', () => {
+					gsap.to(cursorOutline, {
+						scale: 1.5,
+						backgroundColor: 'rgba(116, 202, 164, 0.1)',
+						borderColor: 'transparent'
+					});
+				});
+				link.addEventListener('mouseleave', () => {
+					gsap.to(cursorOutline, {
+						scale: 1,
+						backgroundColor: 'transparent',
+						borderColor: 'var(--highlight-lavender)'
+					});
+				});
+			});
+
+			// Initialize Lenis Smooth Scroll
+			const lenis = new Lenis({
+				duration: 1.5,
+				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+				wheelMultiplier: 1.2,
+			});
+
+			function raf(time: number) {
+				lenis.raf(time);
+				requestAnimationFrame(raf);
+			}
+
+			requestAnimationFrame(raf);
+
+			// GSAP Reveal Animations
+			const initAnimations = () => {
+				const reveals = document.querySelectorAll('.reveal');
+				reveals.forEach((el) => {
+					gsap.fromTo(el, 
+						{ opacity: 0, y: 40 },
+						{ 
+							opacity: 1, 
+							y: 0, 
+							duration: 1, 
+							ease: "power3.out",
+							scrollTrigger: {
+								trigger: el,
+								start: "top 95%", // Trigger earlier
+								toggleActions: "play none none none" // Don't reverse to keep it visible
+							}
+						}
+					);
+				});
+			};
+
+
+			// Butterfly Particle System
+			const createButterfly = (container: HTMLElement) => {
+				const b = document.createElement('div');
+				b.className = 'butterfly';
+				b.innerHTML = `
+					<div class="wing wing-l"></div>
+					<div class="wing wing-r"></div>
+				`;
+				container.appendChild(b);
+
+				const colors = ['#74CAA4', '#A284BE'];
+				const color = colors[Math.floor(Math.random() * colors.length)];
+				b.querySelectorAll('.wing').forEach(w => (w as HTMLElement).style.backgroundColor = color);
+
+				const startX = Math.random() * 100;
+				const startY = Math.random() * 100;
+				
+				gsap.set(b, { left: `${startX}%`, top: `${startY}%`, opacity: 0, scale: 0.5 + Math.random() });
+
+				// Flight Path - Much Slower and Meditative
+				const tl = gsap.timeline({ repeat: -1 });
+				tl.to(b, {
+					opacity: 0.8, 
+					duration: 8, // Very slow appearance
+					x: "random(-200, 200)",
+					y: "random(-200, 200)",
+					rotate: "random(-45, 45)",
+					ease: "sine.inOut"
+				})
+				.to(b, {
+					opacity: 0,
+					duration: 12, // Very slow exit
+					x: "random(-400, 400)",
+					y: "random(-400, 400)",
+					ease: "sine.inOut"
+				});
+
+				// Wing Flap - Calm and natural
+				gsap.to(b.querySelectorAll('.wing-l'), { rotateY: 70, duration: 0.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+				gsap.to(b.querySelectorAll('.wing-r'), { rotateY: -70, duration: 0.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+
+			};
+
+			const initButterflies = () => {
+				const containers = document.querySelectorAll('.butterfly-container');
+				containers.forEach(container => {
+					for(let i = 0; i < 5; i++) {
+						createButterfly(container as HTMLElement);
+					}
+				});
+			};
+
+			const runInit = () => {
+				initAnimations();
+				initButterflies();
+			};
+
+			document.addEventListener('astro:page-load', runInit);
+			
+			// Fallback for initial load without transition
+			if (document.readyState === 'complete' || document.readyState === 'interactive') {
+				runInit();
+			} else {
+				document.addEventListener('DOMContentLoaded', runInit);
+			}
+
+		</script>
+	</body>
+
+
+</html>

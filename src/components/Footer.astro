@@ -1,0 +1,134 @@
+---
+const year = new Date().getFullYear();
+---
+<footer id="site-footer">
+	<div class="butterfly-container" style="opacity: 0.4"></div>
+	<div class="container">
+
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<a href="/" class="logo">Angella<span>.</span></a>
+				<p>Psicanálise voltada para o despertar feminino, autoestima e propósito de vida.</p>
+				<div class="social-links">
+					<a href="#" aria-label="Instagram">Instagram</a>
+					<a href="#" aria-label="WhatsApp">WhatsApp</a>
+				</div>
+			</div>
+			
+			<div class="footer-nav">
+				<h4>Navegação</h4>
+				<ul>
+					<li><a href="/">Início</a></li>
+					<li><a href="/abordagem">Abordagem</a></li>
+					<li><a href="/ebooks">E-books</a></li>
+					<li><a href="/contato">Contato</a></li>
+				</ul>
+			</div>
+			
+			<div class="footer-contact">
+				<h4>Contato</h4>
+				<p>Atendimento Online e Presencial</p>
+				<p>São Paulo, SP</p>
+				<a href="mailto:contato@angellapsicanalista.com.br" class="email-link">contato@angellapsicanalista.com.br</a>
+			</div>
+		</div>
+		
+		<div class="footer-bottom">
+			<p>&copy; {year} Angella Psicanalista. Todos os direitos reservados.</p>
+			<p>Desenvolvido com carinho por <a href="#">Alpha Code</a></p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	#site-footer {
+		background: rgba(255, 255, 255, 0.4);
+		backdrop-filter: blur(20px);
+		color: var(--text-main);
+		padding: 8rem 0 4rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.5);
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr;
+		gap: 4rem;
+		margin-bottom: 4rem;
+	}
+
+	.footer-brand .logo {
+		font-family: var(--font-serif);
+		font-size: 2rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		display: block;
+		color: var(--text-main);
+	}
+
+	.footer-brand p {
+		color: var(--text-muted);
+		max-width: 300px;
+		margin-bottom: 2rem;
+	}
+
+	.social-links {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.social-links a {
+		color: var(--primary-mint);
+		font-weight: 600;
+	}
+
+	h4 {
+		margin-bottom: 1.5rem;
+		font-size: 1.2rem;
+		color: var(--text-main);
+	}
+
+	.footer-nav ul li {
+		margin-bottom: 0.8rem;
+	}
+
+	.footer-nav ul li a {
+		color: var(--text-muted);
+	}
+
+	.footer-nav ul li a:hover {
+		color: var(--highlight-lavender);
+	}
+
+	.footer-contact p {
+		color: var(--text-muted);
+		margin-bottom: 0.5rem;
+	}
+
+	.email-link {
+		color: var(--primary-mint);
+		font-weight: 500;
+	}
+
+	.footer-bottom {
+		border-top: 1px solid rgba(0,0,0,0.05);
+		padding-top: 2rem;
+		display: flex;
+		justify-content: space-between;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+
+
+
+	@media (max-width: 768px) {
+		.footer-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+		.footer-bottom {
+			flex-direction: column;
+			gap: 1rem;
+			text-align: center;
+		}
+	}
+</style>

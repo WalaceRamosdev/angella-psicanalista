@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+---
+
+<Layout title="Início">
+	<!-- Hero Section -->
+	<Hero />
+
+	<!-- Services Section -->
+	<section id="services" class="section">
+		<div class="container">
+			<div class="section-header reveal">
+				<span class="subtitle">Cuidados</span>
+				<h2>Como posso te <span>ajudar?</span></h2>
+			</div>
+
+			<div class="services-grid">
+				<div class="glass-card reveal">
+					<ServiceCard 
+						title="Psicanálise Individual" 
+						description="Um mergulho profundo no seu inconsciente para desatar nós e ressignificar sua história."
+					/>
+				</div>
+
+				<div class="glass-card reveal">
+					<ServiceCard 
+						title="Resgate da Autoestima" 
+						description="Processo focado em fortalecer sua autoimagem e reconhecer seu valor único como mulher."
+					/>
+				</div>
+
+				<div class="glass-card reveal">
+					<ServiceCard 
+						title="Propósito e Carreira" 
+						description="Encontre clareza sobre seus talentos e redirecione sua vida para o que realmente faz sentido."
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- About Section (Dreamy & Soft) -->
+	<section id="about" class="section">
+		<div class="container about-grid">
+			<div class="about-content reveal">
+				<div class="glass-card" style="padding: 4rem;">
+					<span class="subtitle">Sobre a Profissional</span>
+					<h2>Olá, eu sou a <span>Angella.</span></h2>
+					<p>Minha missão é oferecer um porto seguro para que você possa explorar suas sombras e iluminar novos caminhos. Acredito que a psicanálise é um ato de coragem e liberdade.</p>
+					<p>Com anos de experiência clínica e um olhar atento às questões do feminino, atuo ajudando mulheres a romperem ciclos de ansiedade e insegurança.</p>
+					<a href="/abordagem" class="btn btn-primary">Minha Abordagem</a>
+				</div>
+			</div>
+			<div class="about-image reveal">
+				<div class="butterfly-container"></div>
+				<img src="https://thumbs.dreamstime.com/b/sunset-tranquilo-ilha-solit%C3%A1ria-com-palm-trees-rowboat-e-adventurer-evoking-isolamento-pacificidade-aventura-i-enquanto-o-sol-se-383235642.jpg" alt="Consultório Angella" style="border-radius: var(--radius-lg); box-shadow: 0 40px 80px rgba(116, 202, 164, 0.15);" />
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Ebooks Section -->
+	<section id="ebooks-preview" class="section">
+		<div class="container">
+			<div class="glass-card reveal text-center" style="background: rgba(162, 132, 190, 0.05);">
+				<span class="subtitle">Conteúdo Digital</span>
+				<h2>Leve a reflexão para <span>casa.</span></h2>
+				<p class="mx-auto mb-5" style="max-width: 600px;">Conheça meus guias digitais criados para auxiliar no seu processo de autoconhecimento diário.</p>
+				<a href="/ebooks" class="btn btn-primary">Ver E-books</a>
+			</div>
+		</div>
+	</section>
+
+</Layout>
+
+<style>
+	.section-header {
+		margin-bottom: 8rem;
+		text-align: center;
+	}
+
+	.section-header h2 {
+		font-size: 3.5rem;
+	}
+
+	.subtitle {
+		display: block;
+		text-transform: uppercase;
+		letter-spacing: 0.3em;
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--primary-mint);
+		margin-bottom: 1rem;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3rem;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 6rem;
+		align-items: center;
+	}
+
+	.about-content h2 {
+		font-size: 3.5rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.about-content p {
+		margin-bottom: 2rem;
+	}
+
+	.about-image {
+		position: relative;
+		width: 100%;
+		max-width: 500px;
+		margin-left: auto;
+	}
+
+	.about-image img {
+		width: 100%;
+		aspect-ratio: 4/5;
+		object-fit: cover;
+		position: relative;
+		z-index: 2;
+	}
+
+	.text-center { text-align: center; }
+	.mx-auto { margin-left: auto; margin-right: auto; }
+	.mb-5 { margin-bottom: 3rem; }
+
+	@media (max-width: 1100px) {
+		.services-grid { grid-template-columns: 1fr; }
+		.about-grid { 
+			display: flex;
+			flex-direction: column;
+		}
+		.about-image { 
+			order: -1;
+			margin: 0 auto 4rem; 
+		}
+	}
+
+</style>

@@ -1,0 +1,106 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	price: string;
+	image: string;
+	ctaLink: string;
+	badge?: string;
+}
+
+const { title, description, price, image, ctaLink, badge } = Astro.props;
+---
+<div class="product-card reveal">
+	{badge && <span class="badge">{badge}</span>}
+	<div class="mockup-container">
+		<img src={image} alt={title} />
+	</div>
+	<div class="product-info">
+		<h3>{title}</h3>
+		<p>{description}</p>
+		<div class="price-row">
+			<span class="price">{price}</span>
+			<a href={ctaLink} class="btn btn-primary btn-sm">Comprar Agora</a>
+		</div>
+	</div>
+</div>
+
+<style>
+	.product-card {
+		background: var(--white);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		border: 1px solid var(--primary-mint-soft);
+		transition: var(--transition-smooth);
+		position: relative;
+	}
+
+	.product-card:hover {
+		transform: translateY(-10px);
+		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+	}
+
+	.badge {
+		position: absolute;
+		top: 1.5rem;
+		right: 1.5rem;
+		background: var(--highlight-lavender);
+		color: var(--white);
+		padding: 0.4rem 1rem;
+		border-radius: 50px;
+		font-size: 0.8rem;
+		font-weight: 600;
+		z-index: 5;
+	}
+
+	.mockup-container {
+		width: 100%;
+		aspect-ratio: 1/1;
+		background: #f0f0f0;
+		padding: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.mockup-container img {
+		width: 70%;
+		height: 90%;
+		object-fit: cover;
+		box-shadow: 10px 15px 30px rgba(0,0,0,0.2);
+		border-radius: 4px;
+	}
+
+	.product-info {
+		padding: 2.5rem;
+	}
+
+	h3 {
+		font-size: 1.6rem;
+		margin-bottom: 1rem;
+	}
+
+	p {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+		margin-bottom: 2rem;
+		min-height: 4.5rem;
+	}
+
+	.price-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.price {
+		font-size: 1.4rem;
+		font-weight: 700;
+		color: var(--text-main);
+	}
+
+	.btn-sm {
+		padding: 0.8rem 1.5rem;
+		font-size: 0.9rem;
+	}
+</style>

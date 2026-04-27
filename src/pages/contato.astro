@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contato" description="Entre em contato para agendar sua consulta ou tirar dúvidas sobre o processo terapêutico.">
+	<section class="page-header">
+		<div class="butterfly-container"></div>
+		<div class="container">
+			<span class="subtitle reveal">Contato</span>
+			<h1 class="reveal">Vamos conversar<span>?</span></h1>
+			<p class="reveal">Escolha a melhor forma de entrar em contato e darei um retorno o mais breve possível.</p>
+		</div>
+	</section>
+
+
+	<section class="contact-section section">
+		<div class="container">
+			<div class="contact-grid">
+				<div class="contact-info reveal">
+					<h2>Canais de <span>Atendimento</span></h2>
+					<p>Atendimento online para todo o Brasil e presencial em São Paulo.</p>
+					
+					<div class="info-items">
+						<div class="info-item">
+							<div class="icon">💬</div>
+							<div>
+								<h4>WhatsApp</h4>
+								<p>(11) 99999-9999</p>
+								<a href="https://wa.me/5511999999999" target="_blank" class="contact-link">Iniciar conversa</a>
+							</div>
+						</div>
+						
+						<div class="info-item">
+							<div class="icon">📧</div>
+							<div>
+								<h4>E-mail</h4>
+								<p>contato@angellapsicanalista.com.br</p>
+							</div>
+						</div>
+						
+						<div class="info-item">
+							<div class="icon">📸</div>
+							<div>
+								<h4>Instagram</h4>
+								<p>@angella_psicanalista</p>
+								<a href="#" target="_blank" class="contact-link">Seguir perfil</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="contact-form-wrapper reveal">
+					<form class="contact-form">
+						<div class="form-group">
+							<label for="name">Nome Completo</label>
+							<input type="text" id="name" name="name" placeholder="Como deseja ser chamada?" required />
+						</div>
+						
+						<div class="form-group">
+							<label for="email">E-mail</label>
+							<input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required />
+						</div>
+						
+						<div class="form-group">
+							<label for="subject">Assunto</label>
+							<select id="subject" name="subject">
+								<option value="consulta">Agendar Consulta</option>
+								<option value="duvida">Dúvida sobre Terapia</option>
+								<option value="ebook">Suporte E-books</option>
+								<option value="outro">Outros</option>
+							</select>
+						</div>
+						
+						<div class="form-group">
+							<label for="message">Mensagem</label>
+							<textarea id="message" name="message" rows="5" placeholder="Conte-me um pouco sobre o que te traz aqui..."></textarea>
+						</div>
+						
+						<button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.section {
+		padding: 8rem 0;
+	}
+
+	.page-header {
+		padding: 10rem 0 6rem;
+		text-align: center;
+		position: relative;
+	}
+
+	.page-header h1 {
+		font-size: clamp(2.5rem, 5vw, 4rem);
+		margin: 1.5rem 0;
+	}
+
+	.page-header h1 span {
+		color: var(--primary-mint);
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: 6rem;
+		align-items: flex-start;
+	}
+
+	.contact-info h2 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		margin-bottom: 2rem;
+	}
+
+	.contact-info h2 span {
+		color: var(--highlight-lavender);
+	}
+
+	.info-items {
+		margin-top: 3rem;
+	}
+
+	.info-item {
+		display: flex;
+		gap: 1.5rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.info-item .icon {
+		font-size: 2rem;
+	}
+
+	.info-item h4 {
+		margin-bottom: 0.5rem;
+		font-size: 1.1rem;
+		color: var(--text-main);
+	}
+
+	.info-item p {
+		color: var(--text-muted);
+		margin-bottom: 0.5rem;
+	}
+
+	.contact-link {
+		color: var(--primary-mint);
+		font-weight: 600;
+		text-decoration: underline;
+	}
+
+	.contact-form-wrapper {
+		background: rgba(255, 255, 255, 0.4);
+		backdrop-filter: blur(10px);
+		padding: clamp(1.5rem, 5vw, 4rem);
+		border-radius: var(--radius-lg);
+		border: 1px solid rgba(255,255,255,0.5);
+		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.03);
+		position: relative;
+	}
+
+	.form-group {
+		margin-bottom: 1.5rem;
+	}
+
+	.form-group label {
+		display: block;
+		margin-bottom: 0.8rem;
+		font-weight: 600;
+		color: var(--text-main);
+		font-size: 0.9rem;
+	}
+
+	.form-group input, 
+	.form-group select, 
+	.form-group textarea {
+		width: 100%;
+		padding: 1rem;
+		border: 1px solid rgba(0,0,0,0.05);
+		border-radius: var(--radius-sm);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		background: rgba(255,255,255,0.5);
+		transition: var(--transition-smooth);
+	}
+
+	.form-group input:focus, 
+	.form-group select:focus, 
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--primary-mint);
+		background: var(--white);
+		box-shadow: 0 0 0 4px rgba(116, 202, 164, 0.1);
+	}
+
+	.contact-form button {
+		width: 100%;
+		margin-top: 1rem;
+	}
+
+	@media (max-width: 992px) {
+		.contact-grid {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+	}
+
+</style>

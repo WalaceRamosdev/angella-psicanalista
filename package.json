@@ -1,0 +1,22 @@
+{
+  "name": "angella-psicanalista",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.5.10",
+    "@astrojs/sitemap": "^3.1.2",
+    "@fontsource-variable/inter": "^5.0.17",
+    "@fontsource/playfair-display": "^5.0.21",
+    "astro": "^4.5.12",
+    "gsap": "^3.12.5",
+    "lenis": "^1.0.42",
+    "typescript": "^5.4.3"
+  }
+}

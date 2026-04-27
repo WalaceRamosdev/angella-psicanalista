@@ -1,0 +1,44 @@
+---
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<div class="service-card reveal">
+	<h3>{title}</h3>
+	<div class="line"></div>
+	<p>{description}</p>
+</div>
+
+<style>
+	.service-card {
+		padding: 2rem 0;
+		transition: var(--transition-smooth);
+	}
+
+	h3 {
+		font-size: 1.8rem;
+		margin-bottom: 1.5rem;
+		color: var(--text-main);
+	}
+
+	.line {
+		width: 40px;
+		height: 1px;
+		background: var(--primary-mint);
+		margin-bottom: 2rem;
+		transition: var(--transition-smooth);
+	}
+
+	.service-card:hover .line {
+		width: 100%;
+	}
+
+	p {
+		font-size: 1rem;
+		color: var(--text-muted);
+		line-height: 1.6;
+	}
+</style>
